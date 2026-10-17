@@ -43,7 +43,10 @@ def getLogger():
         logger.addHandler(console_handler)
         logger.propagate = False
 
-        if hasattr(torch._dynamo.config, "ignore_logger_methods"):
+        if (
+            hasattr(torch._dynamo.config, "ignore_logger_methods")
+            and os.getenv("AITER_DYNAMO_IGNORE_LOGGER_METHODS", "1") != "0"
+        ):
             torch._dynamo.config.ignore_logger_methods = (
                 logging.Logger.info,
                 logging.Logger.warning,
